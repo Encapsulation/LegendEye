@@ -14,7 +14,7 @@ Windows may show "Windows protected your PC" the first time, because the app isn
 # LegendEye
 
 
-Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**, in VRChat, Resonite and ChilloutVR. In 15 languages. Free to use.
+Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**. Eye and face tracking for VRChat, Resonite and ChilloutVR. Foveated rendering for SteamVR games, with no VRChat needed. In 15 languages. Free to use.
 
 ## What's new in 5.3.1
 
@@ -212,15 +212,23 @@ Your settings and calibrations are kept: just replace LegendEye.exe. If tracking
 - Optional, for face tracking: a Babble camera or a VIVE Facial Tracker, and the face model from your own Babble or VIVE install
 
 ## Getting started
-1. Run LegendEye.exe and press **Start**. It talks to VRChat directly (OSC), with no extra software needed.
-2. Press **Calibrate**. **Simple** with the default settings is recommended: widen and squint on, short brows, extra blinks off. Follow the voice: keep your head still and follow the dot with your eyes. It takes about 4 minutes, then your personal eye model trains. Training is much faster with SteamVR and VR games closed.
+1. Run LegendEye.exe and press **Start**. It sends to VRChat, Resonite and ChilloutVR directly, with no extra software needed.
+2. Press **Calibrate**. **Simple** with the default settings is recommended: widen and squint on, short brows, extra blinks off. Widen and squint also keep your gaze steady when you widen or squint, so leave them on even if your avatar doesn't use them. Follow the voice: keep your head still and follow the dot with your eyes. It takes about 4 minutes, then your personal eye model trains. Training is much faster with SteamVR and VR games closed.
 3. Optional: let LegendEye start with SteamVR. It then waits in the tray, ready whenever you are.
+
+### Foveated rendering only (no VRChat needed)
+1. Run LegendEye.exe and press **Start**. It has to be tracking to send your gaze.
+2. Click the **Easy** button at the top right, pick **Advanced**, and open the **DFR** tab.
+3. For games with built-in eye-tracked foveated rendering: turn on **Dynamic foveated rendering** and restart SteamVR. The status reads "active in SteamVR".
+4. For quad views games such as DCS World: click **Add a game...** and pick the game's exe, then start it with **Launch with LegendQuad**. Or click **Copy Steam launch option** and paste it into the game's launch options in Steam.
+
+Calibration is optional for foveated rendering. It makes your gaze more accurate, so the sharp area follows your eyes more closely.
 
 > Check the eye camera feeds in LegendEye before each session. The white glow near the edges is normal; dust, skin, and other contamination and debris near the center can cause issues, especially during calibration. If the center isn't clear, a lens puffer brush works best. Otherwise wipe gently with the included microfiber cloth; for stubborn debris, wrap the cloth over a blunted toothpick. Never use liquids or cleaning agents.
 
 ## Features
 ### Eye tracking
-- Gaze, eyelids (with winks and blinks) and pupil size for any VRChat avatar with eye tracking
+- Gaze, eyelids (with winks and blinks) and pupil size for avatars with eye tracking in VRChat, Resonite and ChilloutVR
 - Widen, squint and brows, set up for your eyes in your calibration, each with its own switch, sensitivity, start point and output range
 - Recenter with the trigger or Space, plus a small nudge if your gaze is off by the same amount everywhere
 - Closed eyes stay closed, and frowning or squinting pulls your gaze off much less
