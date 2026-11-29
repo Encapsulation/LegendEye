@@ -14,7 +14,7 @@ Windows may show "Windows protected your PC" the first time, because the app isn
 # LegendEye
 
 
-Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**. Eye and face tracking for VRChat, Resonite and ChilloutVR. Foveated rendering for SteamVR games, with no VRChat needed. In 15 languages. Free to use.
+Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**. Eye and face tracking for VRChat, Resonite and ChilloutVR. Foveated rendering for SteamVR games. In 15 languages. Free to use.
 
 ## What's new in 5.3.1
 
@@ -216,7 +216,7 @@ Your settings and calibrations are kept: just replace LegendEye.exe. If tracking
 2. Press **Calibrate**. **Simple** with the default settings is recommended: widen and squint on, short brows, extra blinks off. Widen and squint also keep your gaze steady when you widen or squint, so leave them on even if your avatar doesn't use them. Follow the voice: keep your head still and follow the dot with your eyes. It takes about 4 minutes, then your personal eye model trains. Training is much faster with SteamVR and VR games closed.
 3. Optional: let LegendEye start with SteamVR. It then waits in the tray, ready whenever you are.
 
-### Foveated rendering only (no VRChat needed)
+### Foveated rendering
 1. Run LegendEye.exe and press **Start**. It has to be tracking to send your gaze.
 2. Click the **Easy** button at the top right, pick **Advanced**, and open the **DFR** tab.
 3. For games with built-in eye-tracked foveated rendering: turn on **Dynamic foveated rendering** and restart SteamVR. The status reads "active in SteamVR".
