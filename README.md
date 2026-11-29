@@ -6,8 +6,8 @@
 
 One file: no installer, nothing to unpack. To update, replace the exe; your settings and calibrations are kept. [All releases](https://github.com/Encapsulation/LegendEye/releases)
 
-**VirusTotal (5.3.0):** [0 of 64 security vendors flagged it](https://www.virustotal.com/gui/file/f8a2af9d183d23351bf86a664820e7d2f27ff016aa2e3267cbd048f49a1fab6d)  
-SHA256 (5.3.0): `f8a2af9d183d23351bf86a664820e7d2f27ff016aa2e3267cbd048f49a1fab6d`
+**VirusTotal (5.3.1):** [0 of 65 security vendors flagged it](https://www.virustotal.com/gui/file/3390b7c6c54b104e8ab0d543ec853e3a16494a97231369c236019955d4beadb7)  
+SHA256 (5.3.1): `3390b7c6c54b104e8ab0d543ec853e3a16494a97231369c236019955d4beadb7`
 
 Windows may show "Windows protected your PC" the first time, because the app isn't code-signed yet. Click **More info**, then **Run anyway**.
 
@@ -15,6 +15,14 @@ Windows may show "Windows protected your PC" the first time, because the app isn
 
 
 Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**, in VRChat, Resonite and ChilloutVR. In 15 languages. Free to use.
+
+## What's new in 5.3.1
+
+#### Fixes
+- Calibration in VR: every calibration picture now goes to SteamVR the same way as the eye-ring check.
+- The path and center dot in the "center the path" step are sharper.
+- Export logs now includes every log and state file LegendEye writes: the calibration step log, the logs of earlier calibration attempts, face tracking calibration state, the foveated rendering logs, and your graphics driver and SteamVR versions. No eye images unless you tick the box for them.
+- The calibration log records what SteamVR shows at each step.
 
 ## What's new in 5.3
 
