@@ -6,8 +6,8 @@
 
 One file: no installer, nothing to unpack. To update, replace the exe; your settings and calibrations are kept. [All releases](https://github.com/Encapsulation/LegendEye/releases)
 
-**VirusTotal (5.3.1):** [0 of 65 security vendors flagged it](https://www.virustotal.com/gui/file/3390b7c6c54b104e8ab0d543ec853e3a16494a97231369c236019955d4beadb7)  
-SHA256 (5.3.1): `3390b7c6c54b104e8ab0d543ec853e3a16494a97231369c236019955d4beadb7`
+**VirusTotal (5.3.2):** [0 of 66 security vendors flagged it](https://www.virustotal.com/gui/file/24e703c4792038424aa02f717b2d7900179381ac25bdb7f97754834e6f7fafc3)  
+SHA256 (5.3.2): `24e703c4792038424aa02f717b2d7900179381ac25bdb7f97754834e6f7fafc3`
 
 Windows may show "Windows protected your PC" the first time, because the app isn't code-signed yet. Click **More info**, then **Run anyway**.
 
@@ -15,6 +15,12 @@ Windows may show "Windows protected your PC" the first time, because the app isn
 
 
 Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**. Eye and face tracking for VRChat, Resonite and ChilloutVR. Foveated rendering for SteamVR games. In 15 languages. Free to use.
+
+## What's new in 5.3.2
+
+#### Changed
+- The Start button's tooltip no longer mentions VRChat.
+- When VRChat isn't open, the output line reads "not running" in gray instead of an amber warning.
 
 ## What's new in 5.3.1
 
