@@ -6,8 +6,8 @@
 
 One file: no installer, nothing to unpack. To update, replace the exe; your settings and calibrations are kept. [All releases](https://github.com/Encapsulation/LegendEye/releases)
 
-**VirusTotal (5.3.2):** [0 of 66 security vendors flagged it](https://www.virustotal.com/gui/file/24e703c4792038424aa02f717b2d7900179381ac25bdb7f97754834e6f7fafc3)  
-SHA256 (5.3.2): `24e703c4792038424aa02f717b2d7900179381ac25bdb7f97754834e6f7fafc3`
+**VirusTotal (5.3.3):** [1 of 65 security vendors flagged it](https://www.virustotal.com/gui/file/e65ecc4aa517fa9e0aa1caa8548ed95425e336ad315371df1faa960b1707dd16) *(Trapmine `Suspicious.low.ml.score` false positive — Microsoft Defender and all major antivirus engines report it clean)*  
+SHA256 (5.3.3): `e65ecc4aa517fa9e0aa1caa8548ed95425e336ad315371df1faa960b1707dd16`
 
 Windows may show "Windows protected your PC" the first time, because the app isn't code-signed yet. Click **More info**, then **Run anyway**.
 
@@ -15,6 +15,14 @@ Windows may show "Windows protected your PC" the first time, because the app isn
 
 
 Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**. Eye and face tracking for VRChat, Resonite and ChilloutVR. Foveated rendering for SteamVR games. In 15 languages. Free to use.
+
+## What's new in 5.3.3
+
+#### Fixes
+- **Profiles → Calibrations:** restored the **Use**, **Rename**, and **Delete** buttons on each saved calibration so you can switch between calibrations again.
+- **Calibration rename:** clicking **Rename** now edits the name inline on that calibration's row (with **Save name** and **Cancel**, Enter to save, Esc to cancel) instead of opening a box at the bottom of the list.
+- **USB face cameras (e.g. GC0308 MJPG):** accepted zero-padded trailing bytes after JPEG EOI (`FF D9`), fixing ~3 FPS frame drops on UVC cameras that align MJPG buffers with trailing zeros.
+- **VRChat lip tracking radial toggle:** stopped the 3-second OSC refresh from re-sending `LipTrackingActive` and `ExpressionTrackingActive`, so turning lip tracking off in your VRChat radial menu no longer turns itself back on.
 
 ## What's new in 5.3.2
 
