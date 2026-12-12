@@ -6,8 +6,8 @@
 
 One file: no installer, nothing to unpack. To update, replace the exe; your settings and calibrations are kept. [All releases](https://github.com/Encapsulation/LegendEye/releases)
 
-**VirusTotal (5.3.3):** [1 of 65 security vendors flagged it](https://www.virustotal.com/gui/file/e65ecc4aa517fa9e0aa1caa8548ed95425e336ad315371df1faa960b1707dd16) *(Trapmine `Suspicious.low.ml.score` false positive — Microsoft Defender and all major antivirus engines report it clean)*  
-SHA256 (5.3.3): `e65ecc4aa517fa9e0aa1caa8548ed95425e336ad315371df1faa960b1707dd16`
+**VirusTotal (5.3.4)** — [1 of 66 engines flagged this file](https://www.virustotal.com/gui/file/345bb4613df90d0287fce4495c70d3db8805f00d1a9ee33730f4c4f7ea68a125). Trapmine reported `suspicious.low.ml.score`. Microsoft Defender found no threats.  
+SHA256 (5.3.4): `345bb4613df90d0287fce4495c70d3db8805f00d1a9ee33730f4c4f7ea68a125`
 
 Windows may show "Windows protected your PC" the first time, because the app isn't code-signed yet. Click **More info**, then **Run anyway**.
 
@@ -15,6 +15,20 @@ Windows may show "Windows protected your PC" the first time, because the app isn
 
 
 Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**. Eye and face tracking for VRChat, Resonite and ChilloutVR. Foveated rendering for SteamVR games. In 15 languages. Free to use.
+
+## What's new in 5.3.4
+
+### New
+
+- **Eye and face delay** — Set each delay independently from 0 to 1,000 ms to sync tracking with voice processing. Both default to 0 ms.
+- **Face strength** — Adjust all facial movements with one slider while keeping your per-shape limits.
+- **Face smoothing** — Optional smoothing is now available in Babble (default) and VIVE exact modes. It starts off in both.
+
+### Fixes and improvements
+
+- Built-in face tracking now clears tongue movement when the jaw closes. This should help prevent tongue PhysBones from staying active and clipping through the chin.
+- Starting two recordings within the same second now keeps both. Stopping a recording while a camera frame is arriving is also more reliable.
+- Reduced background work while LegendEye is minimized or in the tray, and reduced memory allocations during pupil tracking.
 
 ## What's new in 5.3.3
 
