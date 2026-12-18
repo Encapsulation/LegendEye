@@ -6,8 +6,8 @@
 
 One file: no installer, nothing to unpack. To update, replace the exe; your settings and calibrations are kept. [All releases](https://github.com/Encapsulation/LegendEye/releases)
 
-**VirusTotal (5.3.4)** — [1 of 66 engines flagged this file](https://www.virustotal.com/gui/file/345bb4613df90d0287fce4495c70d3db8805f00d1a9ee33730f4c4f7ea68a125). Trapmine reported `suspicious.low.ml.score`. Microsoft Defender found no threats.  
-SHA256 (5.3.4): `345bb4613df90d0287fce4495c70d3db8805f00d1a9ee33730f4c4f7ea68a125`
+**VirusTotal (5.3.5)** — [1 of 63 engines flagged this file](https://www.virustotal.com/gui/file/812e8a1e705ab76f8812aad184861d5f7287d74fe63c29d6e68e4ae774532988). Trapmine reported `suspicious.low.ml.score`. Microsoft Defender found no threats.  
+SHA256 (5.3.5): `812e8a1e705ab76f8812aad184861d5f7287d74fe63c29d6e68e4ae774532988`
 
 Windows may show "Windows protected your PC" the first time, because the app isn't code-signed yet. Click **More info**, then **Run anyway**.
 
@@ -15,6 +15,18 @@ Windows may show "Windows protected your PC" the first time, because the app isn
 
 
 Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**. Eye and face tracking for VRChat, Resonite and ChilloutVR. Foveated rendering for SteamVR games. In 15 languages. Free to use.
+
+## What's new in 5.3.5
+
+### Fixes
+
+- **Eye and brow jitter on native face tracking avatars** — On avatars that use VRChat's native face tracking (such as MustarFT 2.0), LegendEye sent the eye and brow values twice: once through native face tracking and once as avatar parameters. These avatars copy the native values into those same parameters, so two sets of slightly different values were fighting every frame. LegendEye now sends eye and brow values on these avatars only through native face tracking.
+- **Native face packet order** — The eye and face tracking threads now merge and send VRChat's native face data one at a time, so an older packet can no longer be sent after a newer one.
+
+### New
+
+- **Eye params on native face avatars** (Advanced → Output → VRChat) — Off by default. Added for avatars that use native face tracking but don't copy the eye and brow values into their own parameters: turn it on to also send LegendEye's eye and brow parameters to them.
+- **Alien and Wolf faces** — Two new looks for the face preview.
 
 ## What's new in 5.3.4
 
