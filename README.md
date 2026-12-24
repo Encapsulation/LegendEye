@@ -1,13 +1,15 @@
-![LegendEye: eye tracking, face tracking and foveated rendering for the Bigscreen Beyond 2e](docs/hero_53.png)
+![LegendEye: eye tracking, face tracking and foveated rendering for the Bigscreen Beyond 2e](docs/hero_6.png)
 
 ## ⬇️ Download
 
 <a href="https://github.com/Encapsulation/LegendEye/releases/latest/download/LegendEye.exe"><img src="docs/download-button.png" alt="Download LegendEye" width="353"></a>
 
-One file: no installer, nothing to unpack. To update, replace the exe; your settings and calibrations are kept. [All releases](https://github.com/Encapsulation/LegendEye/releases)
+**On Linux:** see the [Linux guide](docs/LINUX.md).
 
-**VirusTotal (5.3.5)** — [1 of 63 engines flagged this file](https://www.virustotal.com/gui/file/812e8a1e705ab76f8812aad184861d5f7287d74fe63c29d6e68e4ae774532988). Trapmine reported `suspicious.low.ml.score`. Microsoft Defender found no threats.  
-SHA256 (5.3.5): `812e8a1e705ab76f8812aad184861d5f7287d74fe63c29d6e68e4ae774532988`
+One file: no installer, nothing to unpack. To update, replace the exe (on Linux, run the install command again); your settings and calibrations are kept. [All releases](https://github.com/Encapsulation/LegendEye/releases)
+
+**VirusTotal (6.0.0)** — [1 of 67 engines flagged this file](https://www.virustotal.com/gui/file/c786605c9cf97eb8f0fb0709bfda1710298e206e0c866ba1b93b5e431dc47414). Trapmine reported `malicious.moderate.ml.score`. Microsoft Defender found no threats.  
+SHA256 (6.0.0): `c786605c9cf97eb8f0fb0709bfda1710298e206e0c866ba1b93b5e431dc47414`
 
 Windows may show "Windows protected your PC" the first time, because the app isn't code-signed yet. Click **More info**, then **Run anyway**.
 
@@ -15,6 +17,52 @@ Windows may show "Windows protected your PC" the first time, because the app isn
 
 
 Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**. Eye and face tracking for VRChat, Resonite and ChilloutVR. Foveated rendering for SteamVR games. In 15 languages. Free to use.
+
+## What's new in 6
+
+### New
+
+- **Linux support**: LegendEye runs on Linux through Proton, with eye tracking, calibration, brows and VRChat. One command installs everything, and the Beyond 2e's eye cameras work without a kernel patch: [Linux guide](https://github.com/Encapsulation/LegendEye/blob/main/docs/LINUX.md).
+- **New eye tracking model**: 42% less gaze error during blinks and 47% less right after them than version 5. New calibrations test it on your own recording and use it when it tracks better for your eyes. This adds about 3 to 10 minutes to training.
+- **Upgrade your calibrations**: An **Upgrade** button next to each calibration retrains it for version 6 from its saved eye images (kept for your two newest). No new recording. Tick several to upgrade them in one go. A better result is added as a separate "(LE6)" calibration, "(LE6 Blink)" if only blinks got better, or "(LE6 Brows)" if only brows were added. LegendEye switches to it if you upgraded the one in use. Your original stays as it is.
+- **Foveated rendering only**: A gaze-only mode for sims and other games without avatars. LegendEye tracks only your gaze, 1.1 ms from camera frame to gaze. Switch to **Advanced**, open the **DFR** tab, turn on **Foveated rendering only**, then restart SteamVR.
+- **Foveated rendering filter**: A new gaze filter for SteamVR games. The sharp area is back on your gaze sooner after a blink.
+- **Wide sharp area**: A new LegendQuad preset on the **DFR** tab. It spreads Balanced's pixels over a wider area. The sharp part reaches 14.4° from the center, and the very center is a little softer. No extra GPU load (RTX 3080, simulated headset).
+- **Real-time dynamic inference device selection**: Auto now picks where eye tracking runs while you play. When a game needs all of your dGPU, tracking moves to your iGPU, or to your CPU if it has 12 threads or more, and back when there is room. On Linux it uses the CPU. With foveated rendering on, tracking stays on your dGPU. Beside a test game using all of the dGPU, tracking there cost about 3 to 7% of the game's fps, and nothing we could measure on the iGPU or CPU (RTX 5090, Ryzen 7 7800X3D). To keep tracking on one device, pick it under **Run models on** (Settings > Performance).
+- **Unload idle models**: A new switch for Auto, off by default. After a minute on one device, LegendEye unloads its models from the device it left. Tracking keeps running while they load again. Turn it on under Settings > Performance.
+- **Minimum tracking rate**: Lets LegendEye track fewer camera frames while a game uses all of the GPU that tracking runs on. Off by default (Full). Choose 45, 30 or No minimum under Settings > Performance. This replaces the Half setting.
+- **Brows from the short calibration**: Short brows now sets up frown and brow raise too, so the long brow step is optional. Upgrading an older calibration made with Short brows adds them too, with no new recording.
+- **Training progress**: Calibration training and upgrades show each step, the time left and the time so far.
+
+### Improved
+
+- **Lower latency**: 2.2 ms from camera frame to gaze and expressions when tracking runs on your GPU, was 3.7 ms.
+- **Eye tracking keeps going when your GPU is busy**: With the GPU nearly full, version 6 tracked at 65 to 90 Hz, version 5 at 24 Hz (RTX 5090, 75 Hz test load).
+- Quick blinks now close the avatar's eyes further.
+- While you are in VR, LegendEye's own window draws less often, which leaves more for your game. Click it for the full rate.
+- Guided mouth calibration gives you up to 8 seconds to make each face, shows a drawn example, and can be paused.
+- Training needs less free memory to start, and tells you what to close if there isn't enough.
+
+### Fixes
+
+- Face tracking now pauses while the headset is off in every mode, including Babble (default) and Vive (default).
+- Training that stops responding is restarted once by itself. If it still can't finish, your recording is kept and you can finish training later.
+- Tracking no longer pauses for a moment during the first minute.
+- With tracking on the CPU, quick eye movements no longer change widen and brows slightly.
+- Winking no longer squints the eye you keep open.
+- Quick squints now ease in smoothly instead of lagging and then jumping.
+- Calibration button text no longer gets cut off.
+
+### Updating
+
+Replace `LegendEye.exe`. Your settings and calibrations are kept. To upgrade a calibration you already have:
+
+1. Finish your game. LegendEye closes SteamVR for the upgrade (on Linux it asks you to).
+2. Switch to **Advanced** at the top right and open **Profiles**.
+3. Press **Upgrade** next to the calibration, or tick several and press **Upgrade selected**. With SteamVR open, the button says **Close SteamVR and upgrade**. It takes about 5 to 25 minutes each, depending on your GPU, and uses it heavily.
+4. When it is done, LegendEye switches to the new one if you upgraded the calibration in use. For any other, press **Use it now**.
+
+If a calibration says it has no saved eye images, calibrate again to get the new model.
 
 ## What's new in 5.3.5
 
@@ -245,7 +293,7 @@ Your settings and calibrations are kept: just replace LegendEye.exe. If tracking
 - Support for Resonite and ChilloutVR is planned for a future version.
 
 ## Requirements
-- Windows 10 or 11 (64-bit)
+- Windows 10 or 11 (64-bit), or Linux through Proton ([guide](docs/LINUX.md))
 - Bigscreen Beyond 2e with its eye-tracking cameras
 - SteamVR
 - Turn off the eye tracking in the Bigscreen driver or software and close any other eye-tracking app. Only one app can use the cameras at a time.
@@ -253,13 +301,13 @@ Your settings and calibrations are kept: just replace LegendEye.exe. If tracking
 
 ## Getting started
 1. Run LegendEye.exe and press **Start**. It sends to VRChat, Resonite and ChilloutVR directly, with no extra software needed.
-2. Press **Calibrate**. **Simple** with the default settings is recommended: widen and squint on, short brows, extra blinks off. Widen and squint also keep your gaze steady when you widen or squint, so leave them on even if your avatar doesn't use them. Follow the voice: keep your head still and follow the dot with your eyes. It takes about 4 minutes, then your personal eye model trains. Training is much faster with SteamVR and VR games closed.
-3. Optional: let LegendEye start with SteamVR. It then waits in the tray, ready whenever you are.
+2. Press **Calibrate**. **Simple** with the default settings is recommended: widen and squint on, short brows, extra blinks off. Widen and squint also keep your gaze steady when you widen or squint, so leave them on even if your avatar doesn't use them. Follow the voice: keep your head still and follow the dot with your eyes. It takes about 4 minutes, then your personal eye model trains. Training is much faster with SteamVR and VR games closed (on Linux, keep SteamVR open until it is done).
+3. Optional, on Windows: let LegendEye start with SteamVR. It then waits in the tray, ready whenever you are.
 
 ### Foveated rendering
 1. Run LegendEye.exe and press **Start**. It has to be tracking to send your gaze.
 2. Click the **Easy** button at the top right, pick **Advanced**, and open the **DFR** tab.
-3. For games with built-in eye-tracked foveated rendering: turn on **Dynamic foveated rendering** and restart SteamVR. The status reads "active in SteamVR".
+3. For games with built-in eye-tracked foveated rendering: turn on **Dynamic foveated rendering** and restart SteamVR. The status reads "active in SteamVR". Only play sims or other games without avatars? Turn on **Foveated rendering only** instead: it tracks just your gaze and switches foveated rendering on for you.
 4. For quad views games such as DCS World: click **Add a game...** and pick the game's exe, then start it with **Launch with LegendQuad**. Or click **Copy Steam launch option** and paste it into the game's launch options in Steam.
 
 Calibration is optional for foveated rendering. It makes your gaze more accurate, so the sharp area follows your eyes more closely.
@@ -275,7 +323,7 @@ Calibration is optional for foveated rendering. It makes your gaze more accurate
 
 ### Calibration
 - A head-still calibration that personalizes the eye model to you: Simple, or Advanced with paths fitted to your gaze range
-- Named calibrations: every calibration is kept, and you can switch, rename or delete them
+- Named calibrations: every calibration is kept, and you can switch, rename, upgrade or delete them
 - Expressions-only calibration and Retrain expressions, to redo widen, squint and brows without a full calibration
 - Recenter with 1 or 5 dots, offered when you put the headset on
 - Field of view check: how far your eyes turn and what each eye sees, as a report
@@ -299,7 +347,7 @@ Calibration is optional for foveated rendering. It makes your gaze more accurate
 - Easy mode with live readouts; Advanced mode with filters, per-eye lid tuning, eye movement scale and limit, near convergence, and pupil size and reaction
 - Closes the avatar's eyes when the headset is taken off, and pauses when SteamVR closes
 - Camera reconnects by itself after a USB drop, skips torn frames, and warns about a dirty lens
-- Runs on the GPU by default (DirectML: NVIDIA, AMD or Intel), with automatic CPU fallback
+- Runs on the GPU by default (DirectML: NVIDIA, AMD or Intel), makes room when a game needs all of it, and falls back to the CPU automatically
 - Export logs makes a report zip for problems, with an optional calibration report
 
 ## Using LegendEye with VRCFaceTracking (VRCFT)
