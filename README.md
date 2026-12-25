@@ -2,14 +2,14 @@
 
 ## ⬇️ Download
 
-<a href="https://github.com/Encapsulation/LegendEye/releases/latest/download/LegendEye.exe"><img src="docs/download-button.png" alt="Download LegendEye" width="353"></a>
+<a href="https://github.com/Encapsulation/LegendEye/releases/latest/download/LegendEye.exe"><img src="docs/download-button.png" alt="Download LegendEye" width="300"></a>
 
 **On Linux:** see the [Linux guide](docs/LINUX.md).
 
 One file: no installer, nothing to unpack. To update, replace the exe (on Linux, run the install command again); your settings and calibrations are kept. [All releases](https://github.com/Encapsulation/LegendEye/releases)
 
-**VirusTotal (6.0.0)** — [1 of 67 engines flagged this file](https://www.virustotal.com/gui/file/c786605c9cf97eb8f0fb0709bfda1710298e206e0c866ba1b93b5e431dc47414). Trapmine reported `malicious.moderate.ml.score`. Microsoft Defender found no threats.  
-SHA256 (6.0.0): `c786605c9cf97eb8f0fb0709bfda1710298e206e0c866ba1b93b5e431dc47414`
+**VirusTotal (6.0.1)** — [0 of 65 engines flagged this file](https://www.virustotal.com/gui/file/ec0a53e4b0e5ed85ac6d34348a7fc3e73c64bfe83768226faf2ddbac5e2fc9ff). Microsoft Defender found no threats.  
+SHA256 (6.0.1): `ec0a53e4b0e5ed85ac6d34348a7fc3e73c64bfe83768226faf2ddbac5e2fc9ff`
 
 Windows may show "Windows protected your PC" the first time, because the app isn't code-signed yet. Click **More info**, then **Run anyway**.
 
@@ -17,6 +17,19 @@ Windows may show "Windows protected your PC" the first time, because the app isn
 
 
 Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**. Eye and face tracking for VRChat, Resonite and ChilloutVR. Foveated rendering for SteamVR games. In 15 languages. Free to use.
+
+## What's new in 6.0.1
+
+### Fixes
+
+- Upgrading a calibration no longer stops partway when you didn't blink while relaxing in the recording. New calibrations get the new eye model in that case too.
+- If only the brow part of an upgrade works, you now keep it.
+- A new calibration that already tried the new eye model no longer shows **Upgrade**.
+- If an upgrade can't finish, LegendEye now shows why, and **Export logs** includes the details.
+- The **Eye movement** and **Limit** sliders for your avatar no longer affect whether an upgrade is accepted.
+- Upgrades have more time on slow PCs, and **Cancel** works right away in every step.
+- Recordings that can't be upgraded are now recognized earlier, with the reason.
+- Guided mouth calibration: the examples for **tongue up** and **roll your tongue** now show what to do. If you can't make a face, press **Skip**, and its current range stays.
 
 ## What's new in 6
 
