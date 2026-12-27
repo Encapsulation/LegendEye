@@ -1,6 +1,6 @@
 # LegendEye on Linux
 
-Runs through Proton: eye tracking, calibration, brows, VRChat and foveated rendering. Tested with a Bigscreen Beyond 2e and an RTX 3080: in VR on Ubuntu 24.04, installer and eye tracking also on Ubuntu 26.04, Debian 13, Fedora 45 and Arch.
+Runs through Proton: eye tracking, calibration, brows, VRChat and foveated rendering. Tested with a Bigscreen Beyond 2e and an RTX 3080: in VR on Ubuntu 24.04, installer and eye tracking also on Ubuntu 26.04, Debian 13, Fedora 45, Arch and CachyOS, and in a virtual machine on SteamOS 3.8 and Bazzite.
 
 ## Install
 
@@ -37,7 +37,7 @@ SteamVR must be your OpenXR runtime (SteamVR Settings > OpenXR). Steam from Flat
 
 An unpatched Linux camera driver normally refuses the Beyond 2e's eye cameras. LegendEye works around that, so your kernel stays as it is.
 
-The headset's **display** is a separate matter: depending on your distro and GPU it can need a patched kernel or NVIDIA driver, with or without LegendEye. CachyOS and Bazzite have that built in. For others, see the [Linux VR wiki](https://vronlinux.org/docs/hardware/bigscreen-beyond/).
+The headset's **display** is a separate matter: depending on your distro and GPU it can need a patched kernel or NVIDIA driver, with or without LegendEye. CachyOS and Bazzite have that built in. SteamOS 3.8 does not. For others, see the [Linux VR wiki](https://vronlinux.org/docs/hardware/bigscreen-beyond/).
 
 The installer asks about two optional steps. Both need your password:
 
@@ -69,6 +69,6 @@ First run this. It tells you what is missing and how to fix it:
 
 - Starting LegendEye together with SteamVR
 - Calibration with Monado or WiVRn (SteamVR is needed)
-- USB face cameras and the VIVE Facial Tracker (Wi-Fi face cameras work)
+- VIVE Facial Tracker (USB and Wi-Fi face cameras work)
 - openSUSE and NixOS
 - Systems older than Ubuntu 24.04 or Debian 13 (glibc below 2.38), such as Ubuntu 22.04, Pop!_OS 22.04 and Debian 12
