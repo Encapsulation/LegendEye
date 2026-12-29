@@ -22,6 +22,10 @@ That is everything. It installs LegendEye and GE-Proton, adds LegendEye to your 
 3. Calibrate, and keep SteamVR open until training is done.
 4. In VRChat, turn on OSC. LegendEye finds VRChat by itself.
 
+## Face tracking
+
+USB and Wi-Fi face cameras work. The **VIVE Facial Tracker** should work too, but it is untested with a real one: plug it in, start LegendEye from your applications menu, and on the **Face** tab set **Face source** to **VIVE model**. LegendEye then finds the tracker by itself (for the Babble model, pick it under **Face camera**). If it does not work, send the zip from About > Export logs.
+
 ## Foveated rendering
 
 For Windows OpenXR games started from Steam with Proton.
@@ -69,6 +73,5 @@ First run this. It tells you what is missing and how to fix it:
 
 - Starting LegendEye together with SteamVR
 - Calibration with Monado or WiVRn (SteamVR is needed)
-- VIVE Facial Tracker (USB and Wi-Fi face cameras work)
 - openSUSE and NixOS
 - Systems older than Ubuntu 24.04 or Debian 13 (glibc below 2.38), such as Ubuntu 22.04, Pop!_OS 22.04 and Debian 12
