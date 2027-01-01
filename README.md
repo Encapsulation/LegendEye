@@ -1,6 +1,6 @@
-https://github.com/user-attachments/assets/daa4e6a8-4272-49be-b624-8c4f55d282b6
+https://github.com/user-attachments/assets/8620694f-5708-4235-a0a2-1496ae8cc258
 
-![LegendEye 6.1](docs/hero_61.png)
+![LegendEye 7](docs/hero_7.png)
 
 https://github.com/user-attachments/assets/7855cefc-193a-49ce-abe8-087d9ad37bb2
 
@@ -12,17 +12,60 @@ https://github.com/user-attachments/assets/7855cefc-193a-49ce-abe8-087d9ad37bb2
 
 One file: no installer, nothing to unpack. To update, replace the exe, or turn on **Install updates** under **Settings > App** (on Linux, run the install command again); your settings and calibrations are kept. [All releases](https://github.com/Encapsulation/LegendEye/releases)
 
-**VirusTotal (6.1.0)** — [0 of 65 engines flagged this file](https://www.virustotal.com/gui/file/9f1e7915d6a763fd5e912cfe89896766e391ed9704e1b3fd1474fe57d36b54fd). Microsoft Defender found no threats.  
-SHA256 (6.1.0): `9f1e7915d6a763fd5e912cfe89896766e391ed9704e1b3fd1474fe57d36b54fd`
+**VirusTotal (7.0.0)** — [0 of 67 engines flagged this file](https://www.virustotal.com/gui/file/413eaabeea3452c205eae6088067f3be2d9548386727933248a9f32f0ce89976). Microsoft Defender found no threats.  
+SHA256 (7.0.0): `413eaabeea3452c205eae6088067f3be2d9548386727933248a9f32f0ce89976`
 
 Windows may show "Windows protected your PC" the first time, because the app isn't code-signed yet. Click **More info**, then **Run anyway**.
 
 # LegendEye
 
 
-Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**. Eye and face tracking for VRChat, Resonite and ChilloutVR. Foveated rendering for SteamVR games. In 15 languages. Free to use.
+Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**. Other headsets with eye cameras: experimental, see [Other headsets](#other-headsets-experimental). Eye and face tracking for VRChat, Resonite, ChilloutVR and Basis VR. Foveated rendering for SteamVR games. In 15 languages. Free to use.
 
 ![LegendEye: eye tracking, face tracking and foveated rendering for the Bigscreen Beyond 2e](docs/hero_6.png)
+
+## What's new in 7.0.0
+
+### New
+
+- Single-eye tracking for a lazy, missing or static (prosthetic) eye: gaze, eyelids, expressions, foveated rendering. Auto-detected in calibration, manual under Eyes > Eye camera
+- Single-eye tracking: independent eyelid for the untracked eye, winks included
+- Basis VR output over OSC (experimental). Output > Basis. Uses the same port as VRChat, run one at a time
+- Support for the Babble 1.2.0 pre-release face models, optional update check
+- Global expression sensitivity slider
+- Squint: "Close nearly shut lids" option, for eyes that stay open with "Squint takes over the lid"
+- Calibration export and import: one encrypted file per calibration, works on any PC. In Profiles
+
+### Other headsets (experimental, untested on hardware)
+
+- Direct eye camera input: Steam Frame, Pimax Crystal / Crystal Super (QLED and micro-OLED) / Dream Air / Dream Air SE, Vive Pro Eye, Pico Neo 3 Pro Eye, Pico 4 Pro (rooted), Pico 4 Enterprise, Varjo, HP Reverb G2 Omnicept, Somnium VR1, Play For Dream MR Enterprise, Magic Leap 2, StarVR One, FOVE 0, Pupil Labs add-ons, EyeTrackVR boards, custom cameras
+- Through a third-party program: PlayStation VR2, Quest Pro (rooted)
+- Separate eye model for non-Beyond cameras, works before calibration
+- Steam Frame, Pimax: headset's own gaze as an option, eyelids and expressions from LegendEye
+- Mirrored camera detection in calibration
+- Manual and automatic recenter
+
+### Tracking
+
+- Gaze: better straight-ahead accuracy in upgraded calibrations
+- Frown: more gradual, full at the calibrated full frown, also with a shifted headset
+- Widen: gradual from half to full, scaled to the widest of the session
+- Brows up: less crosstalk from widen
+- Brows: smoother switching between up and down
+- Frown: fewer false triggers from half blinks
+- Widen, brows up: wider resting level correction for headset shift
+- Widen: resting level after 1 s, was 5 s
+- Widen: fewer false triggers from looking around, new calibrations
+- Widen: fewer false triggers looking down
+
+### Fixed
+
+- Frown weakened by high squint sensitivity
+- No tracking pause with the headset off near a reflective surface
+- Missing face camera modes on cameras rotated in Windows
+- Stretched image from face camera crop
+- Wrong headset name in the FOV report
+- Face camera: no hint when a fast mode crops the view
 
 ## What's new in 6.1.0
 
@@ -420,15 +463,81 @@ Your settings and calibrations are kept: just replace LegendEye.exe. If tracking
 - Copy diagnostics (About): a short summary of your setup and what LegendEye is doing, ready to paste into Discord. Nothing personal is included.
 - Export logs covers eye cameras and face tracking: camera open and stop events, face camera pictures (optional), what your avatar takes, your GPUs, memory and models, and recent status changes, so most problems can be found from one export.
 
+## Other headsets (experimental)
+
+**Not tested on these headsets yet.** LegendEye is made and tested on the Bigscreen Beyond 2e. Tracking on other headsets can be weaker. Eye models made for them may follow.
+
+LegendEye runs on your PC, so standalone headsets (Steam Frame, Pico, Magic Leap 2, Play For Dream) need the PC on for eye tracking.
+
+### Read directly
+
+No other eye tracking program. **Native** = LegendEye reads the eye cameras by itself, nothing else has to run.
+
+| Headset | Connection |
+|---|---|
+| Steam Frame | Native. Turn on Developer Mode on the headset, then type its address and once its password in LegendEye |
+| Pimax Crystal / Crystal Super (QLED or micro-OLED, pick yours) | Native over USB. If no picture comes: Pimax Play, eye tracking on |
+| Pimax Dream Air / Dream Air SE | Native over USB. If no picture comes: Pimax Play, eye tracking on |
+| Vive Pro Eye | Native over USB. If no picture comes: SteamVR and SR_Runtime |
+| Pico Neo 3 Pro Eye | Native. Turn on developer mode and USB debugging on the headset, then connect it by USB |
+| Pico 4 Pro | Native, needs a rooted headset. Turn on developer mode and USB debugging on the headset, then connect it by USB. If it asks whether the shell may have root access, allow it |
+| Pico 4 Enterprise, Magic Leap 2, Play For Dream MR Enterprise | Native. Turn on developer mode and USB debugging on the headset, then connect it by USB. LegendEye puts its own small app on the headset |
+| Varjo Aero / XR-3 / VR-3 / XR-4 | Varjo Base, with eye tracking and **Allow eye tracking data streams** on |
+| HP Reverb G2 Omnicept | Native over USB. If no picture comes: the headset's eye tracking software from HP |
+| Somnium VR1 | Somnium VR1 Tool, its eye tracking calibrated once |
+| StarVR One | StarVR Compass or ReStar |
+| FOVE 0 | FOVE software, with a plan that includes the eye images |
+| Pupil Labs add-on (Vive / Vive Pro / Vive Cosmos) | Native |
+| Pupil Labs Neon add-on (Quest 3 / Pico 4) | Neon Companion app on its phone |
+| EyeTrackVR boards, own eye cameras | Native. Enter a stream address, a serial port or the name of a USB camera for each eye |
+
+### With a program that sends the eye pictures
+
+Install it yourself and keep it running next to LegendEye. LegendEye links to it, but does not include it.
+
+| Headset | Program | Also needed |
+|---|---|---|
+| Steam Frame | [FrameEyeCameraFeed](https://github.com/Curtis-VL/FrameEyeCameraFeed) |  |
+| PlayStation VR2 | [PSVR2Toolkit](https://github.com/BnuuySolutions/PSVR2Toolkit) | Its camera step, each time the headset is switched on |
+| Quest Pro | [Camera Network Relay](https://github.com/MenekoByte/Quest-Pro-Camera-Network-Relay) | Rooted headset |
+| Pico Neo 3 Pro Eye | [eyecam](https://github.com/ivyyork5224/pico_eye_stream_etvr) | Developer mode |
+| Pico 4 Pro | [PicoET-Enhance](https://github.com/WolalaQAQ/PicoET-Enhance) | Rooted headset |
+| Pico 4 Pro / Enterprise | [PicoIPCameraDaemon](https://github.com/thoricelli/PicoIPCameraDaemon) | Rooted headset |
+
+Developer mode, step by step (menu names can differ between versions):
+
+- **Steam Frame:** Steam Settings > System > **Enable Developer Mode**, then **Set User Password** in the Developer section. Its address is under Steam Settings > Internet.
+- **Pico:** in the headset's settings, open **About** and press the software version repeatedly until **Developer Options** appears. Turn on **USB debugging** there. ([Pico's guide](https://sdk.picovr.com/docs/FAQ/chapter_two.html))
+- **Magic Leap 2:** Settings > About, press **Build number** seven times. Then turn on **USB debugging** in the developer options. ([Magic Leap's guide](https://developer-docs.magicleap.cloud/docs/guides/getting-started/enable-developer-mode))
+- **Play For Dream MR Enterprise:** ask Play For Dream how to turn on USB debugging.
+
+Use a USB cable that carries data, not a charge-only one. Put the headset on and allow the connection when it asks.
+
+How to set one up:
+
+1. Start what your headset needs (tables above).
+2. In LegendEye, open **Eyes > Eye camera**, set **Camera** to **Another headset** and pick yours under **Headset**.
+3. Press **Start**. Both eyes have to be upright. Close your left eye: it has to close in the left picture. If not, use the turn, **Mirror** and **Swap eyes** buttons.
+4. Calibrate once. Without a calibration, gaze is off on most of these cameras. The calibration also finds mirrored eye pictures and turns them.
+5. Steam Frame and Pimax: with **Use the headset's own gaze** on the same page, gaze comes from the headset's own eye tracking, eyelids and expressions from LegendEye. Try both and keep what works better.
+6. Each time you put the headset on again, press **Recenter now** on the same page and look at the dot, or turn on **Recenter when I put it on**.
+
+### Not supported
+
+- **Vive Focus Vision, Galaxy XR, Apple Vision Pro:** they don't give their eye camera pictures to apps.
+- **Vive Focus 3 and XR Elite with the eye tracker add-on:** not known yet. If you own one, plug the tracker into your PC by USB-C, and open an issue with what Device Manager lists for it (Properties > Details > Hardware Ids).
+
+Working or not, please [open an issue](https://github.com/Encapsulation/LegendEye/issues) with your headset's name.
+
 ## Requirements
 - Windows 10 or 11 (64-bit), or Linux through Proton ([guide](docs/LINUX.md))
-- Bigscreen Beyond 2e with its eye-tracking cameras
+- Bigscreen Beyond 2e with its eye-tracking cameras, or one of the [other headsets](#other-headsets-experimental) (experimental)
 - SteamVR
 - Turn off the eye tracking in the Bigscreen driver or software and close any other eye-tracking app. Only one app can use the cameras at a time.
 - Optional, for face tracking: a Babble camera or a VIVE Facial Tracker, and the face model from your own Babble or VIVE install
 
 ## Getting started
-1. Run LegendEye.exe and press **Start**. It sends to VRChat, Resonite and ChilloutVR directly, with no extra software needed.
+1. Run LegendEye.exe and press **Start**. It sends to VRChat, Resonite, ChilloutVR and Basis VR directly, with no extra software needed.
 2. Press **Calibrate**. **Simple** with the default settings is recommended: widen and squint on, short brows, extra blinks off. Widen and squint also keep your gaze steady when you widen or squint, so leave them on even if your avatar doesn't use them. Follow the voice: keep your head still and follow the dot with your eyes. It takes about 4 minutes, then your personal eye model trains. Training is much faster with SteamVR and VR games closed (on Linux, keep SteamVR open until it is done).
 3. Optional, on Windows: let LegendEye start with SteamVR. It then waits in the tray, ready whenever you are.
 
@@ -444,7 +553,7 @@ Calibration is optional for foveated rendering. It makes your gaze more accurate
 
 ## Features
 ### Eye tracking
-- Gaze, eyelids (with winks and blinks) and pupil size for avatars with eye tracking in VRChat, Resonite and ChilloutVR
+- Gaze, eyelids (with winks and blinks) and pupil size for avatars with eye tracking in VRChat, Resonite, ChilloutVR and Basis VR
 - Widen, squint and brows, set up for your eyes in your calibration, each with its own switch, sensitivity, start point and output range
 - Recenter with the trigger or Space, plus a small nudge if your gaze is off by the same amount everywhere
 - Closed eyes stay closed, and frowning or squinting pulls your gaze off much less
