@@ -80,6 +80,8 @@ Too much or too little widen: Lids > Widen > Sensitivity, 0.50 to 2.00
 
 ## What's new in 6.1.0
 
+https://github.com/user-attachments/assets/daa4e6a8-4272-49be-b624-8c4f55d282b6
+
 ### New
 
 - In-app updater, Windows: Settings > App > Install updates (default off). SHA-256 check, previous version kept as LegendEye.old.exe
