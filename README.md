@@ -51,7 +51,7 @@ Too much or too little widen: Lids > Widen > Sensitivity, 0.50 to 2.00
 
 - Direct eye camera input: Steam Frame, Pimax Crystal / Crystal Super (QLED and micro-OLED) / Dream Air / Dream Air SE, Vive Pro Eye, Pico Neo 3 Pro Eye, Pico 4 Pro (rooted), Pico 4 Enterprise, Varjo, HP Reverb G2 Omnicept, Somnium VR1, Play For Dream MR Enterprise, Magic Leap 2, StarVR One, FOVE 0, Pupil Labs add-ons, EyeTrackVR boards, custom cameras
 - Through a third-party program: PlayStation VR2 (jailbroken, firmware 6.00), Quest Pro (rooted)
-- Separate eye model for non-Beyond cameras, works before calibration
+- Separate eye model for non-Beyond cameras
 - Steam Frame, Pimax: headset's own gaze as an option, eyelids and expressions from LegendEye
 - Mirrored camera detection in calibration
 - Manual and automatic recenter
