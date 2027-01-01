@@ -12,8 +12,8 @@ https://github.com/user-attachments/assets/7855cefc-193a-49ce-abe8-087d9ad37bb2
 
 One file: no installer, nothing to unpack. To update, replace the exe, or turn on **Install updates** under **Settings > App** (on Linux, run the install command again); your settings and calibrations are kept. [All releases](https://github.com/Encapsulation/LegendEye/releases)
 
-**VirusTotal (7.0.0)** — [0 of 67 engines flagged this file](https://www.virustotal.com/gui/file/413eaabeea3452c205eae6088067f3be2d9548386727933248a9f32f0ce89976). Microsoft Defender found no threats.  
-SHA256 (7.0.0): `413eaabeea3452c205eae6088067f3be2d9548386727933248a9f32f0ce89976`
+**VirusTotal (7.0.1)** — [0 of 65 engines flagged this file](https://www.virustotal.com/gui/file/a7bd6452bfdd7a1b3ed0e20059cda90331ae9a960096458c063ee4ea7339c558). Microsoft Defender found no threats.  
+SHA256 (7.0.1): `a7bd6452bfdd7a1b3ed0e20059cda90331ae9a960096458c063ee4ea7339c558`
 
 Windows may show "Windows protected your PC" the first time, because the app isn't code-signed yet. Click **More info**, then **Run anyway**.
 
@@ -23,6 +23,17 @@ Windows may show "Windows protected your PC" the first time, because the app isn
 Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen Beyond 2e**. Other headsets with eye cameras: experimental, see [Other headsets](#other-headsets-experimental). Eye and face tracking for VRChat, Resonite, ChilloutVR and Basis VR. Foveated rendering for SteamVR games. In 15 languages. Free to use.
 
 ![LegendEye: eye tracking, face tracking and foveated rendering for the Bigscreen Beyond 2e](docs/hero_6.png)
+
+## What's new in 7.0.1
+
+### Fixed
+
+- Widen: weak or missing on everyday widens. Full widen needs less effort
+- Widen: getting weaker when used repeatedly, or after one very strong widen
+- Widen: blocked while looking around until the first strong widen of a session
+- Widen: false triggers with closed eyes
+
+Too much or too little widen: Lids > Widen > Sensitivity, 0.50 to 2.00
 
 ## What's new in 7.0.0
 
