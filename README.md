@@ -39,7 +39,7 @@ Eye tracking, face tracking and dynamic foveated rendering for the **Bigscreen B
 ### Other headsets (experimental, untested on hardware)
 
 - Direct eye camera input: Steam Frame, Pimax Crystal / Crystal Super (QLED and micro-OLED) / Dream Air / Dream Air SE, Vive Pro Eye, Pico Neo 3 Pro Eye, Pico 4 Pro (rooted), Pico 4 Enterprise, Varjo, HP Reverb G2 Omnicept, Somnium VR1, Play For Dream MR Enterprise, Magic Leap 2, StarVR One, FOVE 0, Pupil Labs add-ons, EyeTrackVR boards, custom cameras
-- Through a third-party program: PlayStation VR2, Quest Pro (rooted)
+- Through a third-party program: PlayStation VR2 (jailbroken, firmware 6.00), Quest Pro (rooted)
 - Separate eye model for non-Beyond cameras, works before calibration
 - Steam Frame, Pimax: headset's own gaze as an option, eyelids and expressions from LegendEye
 - Mirrored camera detection in calibration
@@ -498,7 +498,7 @@ Install it yourself and keep it running next to LegendEye. LegendEye links to it
 | Headset | Program | Also needed |
 |---|---|---|
 | Steam Frame | [FrameEyeCameraFeed](https://github.com/Curtis-VL/FrameEyeCameraFeed) |  |
-| PlayStation VR2 | [PSVR2Toolkit](https://github.com/BnuuySolutions/PSVR2Toolkit) | Its camera step, each time the headset is switched on |
+| PlayStation VR2 | [PSVR2Toolkit](https://github.com/BnuuySolutions/PSVR2Toolkit) | Jailbroken headset on firmware 6.00. Run the jailbreak again each time the headset is switched on, before SteamVR. It can damage the headset: read [its guide](https://github.com/BnuuySolutions/PSVR2Toolkit/wiki/Jailbreaking-your-headset) first |
 | Quest Pro | [Camera Network Relay](https://github.com/MenekoByte/Quest-Pro-Camera-Network-Relay) | Rooted headset |
 | Pico Neo 3 Pro Eye | [eyecam](https://github.com/ivyyork5224/pico_eye_stream_etvr) | Developer mode |
 | Pico 4 Pro | [PicoET-Enhance](https://github.com/WolalaQAQ/PicoET-Enhance) | Rooted headset |
